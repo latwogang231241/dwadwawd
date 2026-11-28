@@ -519,12 +519,12 @@ body .bottom-nav__tab span {
 
 @media (max-width: 430px) {
   body .bottom-nav {
-    height: calc(76px + env(safe-area-inset-bottom));
-    height: calc(76px + constant(safe-area-inset-bottom));
+    height: calc(68px + env(safe-area-inset-bottom));
+    height: calc(68px + constant(safe-area-inset-bottom));
   }
 
   body .bottom-nav__tab {
-    height: 76px;
+    height: 68px;
     padding-top: 14px;
   }
 

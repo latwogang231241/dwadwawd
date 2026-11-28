@@ -4,6 +4,8 @@ body {
   font-family: "Roboto", system-ui, -apple-system, " Segoe UI", Arial, sans-serif;
   letter-spacing: 0.2px;
   background-color: #f5f6fb;
+  height: auto;
+  min-height: 100%;
   overscroll-behavior-y: none;
   overflow-x: hidden;
   overflow-x: clip;

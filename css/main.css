@@ -22,7 +22,12 @@ html {
   font-feature-settings: normal;
   overflow-x: hidden;
   overflow-x: clip;
+  overflow-y: auto;
   overscroll-behavior-y: none;
+}
+
+html:has(body.no-scroll) {
+  overflow-y: hidden;
 }
 
 body {
