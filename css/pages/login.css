@@ -643,7 +643,7 @@ body:has(.login) {
 
 html[data-theme="dark"],
 html[data-theme="light"] {
-  background: #2d70ad !important;
+  background: #112d49 !important;
 }
 
 body:has(.login) {
