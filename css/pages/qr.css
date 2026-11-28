@@ -1,9 +1,18 @@
 .qr-page {
-  overflow: hidden;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+html:has(body.qr-page.camera-open) {
+  overflow-y: hidden;
 }
 
 .page-container {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
