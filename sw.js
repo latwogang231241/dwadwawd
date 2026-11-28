@@ -1,4 +1,4 @@
-const CACHE_NAME = 'obywatel-cache-v18';
+const CACHE_NAME = 'obywatel-cache-v19';
 
 // Podczas instalacji Service Workera zapisujemy podstawowe pliki do pami�ci podr�cznej
 self.addEventListener('install', (event) => {

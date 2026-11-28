@@ -1080,3 +1080,10 @@ body:has(.login--password-open)::before {
 .login--password-open .login__footer {
   bottom: 24px;
 }
+
+@media (display-mode: standalone) {
+  html,
+  body {
+    height: 100dvh;
+  }
+}
