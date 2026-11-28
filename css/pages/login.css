@@ -658,8 +658,8 @@ body:has(.login)::before {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(20, 93, 157, 0.02) 0%, rgba(7, 38, 72, 0.06) 42%, rgba(5, 24, 46, 0.7) 100%),
-    url("../../assets/icons/login-polish-flag.png") center -60px / 100vw calc(100dvh + 60px) no-repeat,
+    linear-gradient(180deg, rgba(20, 93, 157, 0.02) 0%, rgba(7, 38, 72, 0.06) 0%, rgba(5, 24, 46, 0.7) 100%),
+    url("../../assets/icons/login-polish-flag.png") center -53px / 100vw calc(100dvh + 60px) no-repeat,
     #2d70ad;
   filter: none;
 }
