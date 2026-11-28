@@ -21,6 +21,7 @@ html {
     Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
   font-feature-settings: normal;
   overflow-x: hidden;
+  overflow-x: clip;
   overscroll-behavior-y: none;
 }
 
@@ -28,6 +29,7 @@ body {
   margin: 0;
   line-height: inherit;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 hr {

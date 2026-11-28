@@ -1087,3 +1087,8 @@ body:has(.login--password-open)::before {
     height: 100dvh;
   }
 }
+
+html.standalone-mode,
+html.standalone-mode body {
+  height: 100dvh;
+}

@@ -4,6 +4,7 @@ body {
   background-color: #f5f6fb;
   overscroll-behavior-y: none;
   overflow-x: hidden;
+  overflow-x: clip;
   margin: 0;
   /* avoid margin-collapsing under iOS status bar */
   transition: opacity 260ms ease;
