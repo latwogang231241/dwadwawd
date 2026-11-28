@@ -11,12 +11,9 @@ function setDashboardScrollLimit() {
     const title = document.getElementById("main-title");
     if (!header || !title) return;
 
-    // Measure current viewport height (dynamic where supported)
+    // Keep the document height tied to the layout viewport, not iOS browser chrome.
     const viewportH =
-      (window.visualViewport && window.visualViewport.height) ||
-      window.innerHeight ||
-      document.documentElement.clientHeight ||
-      0;
+      window.innerHeight || document.documentElement.clientHeight || 0;
     const headerH = Math.ceil(header.getBoundingClientRect().height || 0);
     const titleRect = title.getBoundingClientRect();
     const coverDistance = Math.max(
@@ -614,8 +611,3 @@ document.addEventListener("DOMContentLoaded", function () {
 window.addEventListener("load", setDashboardScrollLimit);
 window.addEventListener("resize", setDashboardScrollLimit);
 window.addEventListener("orientationchange", setDashboardScrollLimit);
-if (window.visualViewport) {
-  try {
-    window.visualViewport.addEventListener("resize", setDashboardScrollLimit);
-  } catch (_) {}
-}
