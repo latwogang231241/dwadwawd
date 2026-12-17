@@ -477,6 +477,42 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (_) {}
 
     try {
+      var quickActions = document.querySelector(".quick-actions");
+      var peselMoreIcon = quickActions
+        ? quickActions.querySelector(
+            'img[src$="ab011_more_vertical.svg"]'
+          )
+        : null;
+      if (
+        quickActions &&
+        peselMoreIcon &&
+        !quickActions.querySelector('[data-quick-action="pesel"]')
+      ) {
+        var peselButton = document.createElement("button");
+        peselButton.type = "button";
+        peselButton.className = "qa-item";
+        peselButton.dataset.quickAction = "pesel";
+        peselButton.setAttribute("aria-label", "Zastrzeż PESEL");
+
+        var peselIcon = document.createElement("span");
+        peselIcon.className = "qa-icon";
+        var peselImage = document.createElement("img");
+        peselImage.src = "assets/icons/lock_pesel.svg";
+        peselImage.alt = "";
+        peselIcon.appendChild(peselImage);
+
+        var peselLabel = document.createElement("span");
+        peselLabel.className = "qa-label";
+        peselLabel.appendChild(document.createTextNode("Zastrzeż"));
+        peselLabel.appendChild(document.createElement("br"));
+        peselLabel.appendChild(document.createTextNode("PESEL"));
+
+        peselButton.appendChild(peselIcon);
+        peselButton.appendChild(peselLabel);
+        var moreButton = peselMoreIcon.closest(".qa-item") || peselMoreIcon;
+        quickActions.insertBefore(peselButton, moreButton);
+      }
+
       var dataIcon = document.querySelector(
         '.quick-actions img[src$="dane_dowoduosobistego.svg"]'
       );
