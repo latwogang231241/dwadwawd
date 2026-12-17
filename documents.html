@@ -211,14 +211,6 @@ html, body {
               console.error("[SW] ❌ Rejestracja nie powiodła się:", err);
             });
 
-          // Listen for controller changes
-          navigator.serviceWorker.addEventListener(
-            "controllerchange",
-            function () {
-              console.log("[SW] Kontroler zmieniony, przeładowanie strony...");
-              window.location.reload();
-            }
-          );
         });
       } else {
         console.warn(
