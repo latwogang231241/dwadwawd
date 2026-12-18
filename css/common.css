@@ -486,7 +486,7 @@ header .header-title {
   height: calc(80px + var(--bottom-nav-safe-area));
   padding-bottom: var(--bottom-nav-safe-area);
   position: fixed;
-  bottom: var(--bottom-nav-viewport-offset, 0px);
+  bottom: 0;
   left: 0;
   background-color: var(--bg);
   z-index: 99;
@@ -550,7 +550,7 @@ header .header-title {
 body .bottom-nav {
   height: calc(80px + var(--bottom-nav-safe-area));
   padding-bottom: var(--bottom-nav-safe-area);
-  bottom: var(--bottom-nav-viewport-offset, 0px);
+  bottom: 0;
   box-sizing: border-box;
   border-top: 1px solid var(--border);
   align-items: stretch;
