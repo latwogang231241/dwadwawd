@@ -1,4 +1,33 @@
+const visibleViewport = window.visualViewport;
+
+// Keep the fixed tab bar attached to the visible viewport during iOS resizing.
+function syncBottomNavWithViewport() {
+  if (!visibleViewport || !document.querySelector(".bottom-nav")) return;
+
+  const layoutHeight =
+    document.documentElement.clientHeight || window.innerHeight;
+  const visibleBottom = visibleViewport.offsetTop + visibleViewport.height;
+  const bottomOffset = Math.max(0, layoutHeight - visibleBottom);
+  document.documentElement.style.setProperty(
+    "--bottom-nav-viewport-offset",
+    `${bottomOffset}px`
+  );
+}
+
+if (visibleViewport) {
+  visibleViewport.addEventListener("resize", syncBottomNavWithViewport);
+  visibleViewport.addEventListener("scroll", syncBottomNavWithViewport);
+  window.addEventListener("resize", syncBottomNavWithViewport);
+  window.addEventListener("orientationchange", syncBottomNavWithViewport);
+}
+window.addEventListener("pageshow", syncBottomNavWithViewport);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) syncBottomNavWithViewport();
+});
+
 document.addEventListener("DOMContentLoaded", () => {
+  syncBottomNavWithViewport();
+
   // Don't clear userUnlocked - it's needed for password protection
   // Only clear navigation-specific data if needed
   // if (!document.referrer) sessionStorage.clear(); // DISABLED - was clearing userUnlocked
@@ -55,4 +84,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.body.appendChild(nav);
+  syncBottomNavWithViewport();
 });
